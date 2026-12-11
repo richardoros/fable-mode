@@ -166,3 +166,6 @@ game in Unity, built by agents, with deterministic simulation and versioned save
 - Limits: both scored PRs come from one project, and the builder decided which findings changed the code.
 - Read the two arms as complements, not rivals: SELF caught the high-severity save bug, FRESH caught the
   vacuous tests and the bugs only a probe or fuzzer shows.
+- The author switched the full skill off the same day. The stage map and the fresh verifier pass moved
+  into the always-on rules. The verifier agents still read `review-brief.md`, and the implementation
+  agents still call `fable-red.sh`.

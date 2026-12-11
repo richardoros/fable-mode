@@ -10,6 +10,12 @@ including the builder's own confident guess. Stages and sub-agents without
 that are theater and catch nothing. See `skills/fable-mode/fable-source-notes.md`
 for the design log (sources reviewed, what was adopted/rejected, and why).
 
+**Status (2026-12):** the author switched the full skill off on 2026-10-28, after the
+results below. Its working parts stay in use. The stage map and the fresh verifier
+pass now sit in the always-on rules (`CORE-DISCIPLINE.md`). The verifier agents read
+`review-brief.md`, and the implementation agents call `fable-red.sh`. The skill still
+works if you install it.
+
 ## Results (September–October 2026)
 
 The skill runs on one hypothesis: a fresh verifier catches defects that the warm
