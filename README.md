@@ -10,6 +10,37 @@ including the builder's own confident guess. Stages and sub-agents without
 that are theater and catch nothing. See `skills/fable-mode/fable-source-notes.md`
 for the design log (sources reviewed, what was adopted/rejected, and why).
 
+## Results (September–October 2026)
+
+The skill runs on one hypothesis: a fresh verifier catches defects that the warm
+builder's self-review misses. The pre-registered rule said: standardize the fresh
+pass if it confirms 2 or more medium-or-higher defects that self-review missed.
+
+| | Fresh only | Self only | False positives |
+|---|---|---|---|
+| Confirmed, severity ≥ med | **6** | 4 | fresh 0 / self 1 |
+| Confirmed, low | 3 | 5 | |
+
+Two scored PRs (about 65 files) from one project met the rule: **standardize the
+fresh pass.** The fresh arm found what a builder's eye slides past: 3 tests that
+still passed with the feature broken, and bugs that only its own fuzzer or probe
+showed (a save that failed on 67 of 443,073 fuzzed ticks). Self-review found the
+one high-severity bug. Use both. Full entries and limits:
+`skills/fable-mode/review-comparison.md`.
+
+## What changed in the 2026-12 update
+
+- `agents/fable-verifier.md` now reads its brief from `~/.claude/...` instead of a
+  hardcoded home path, which broke it on any other machine. `disallowedTools: Write, Edit`
+  makes read-only mechanical, not just a sentence; `maxTurns: 80` caps a runaway review.
+  It also has a temp-file rule.
+- `review-comparison.md` holds the results above, the closure, and a pre-registered
+  newest-model arm that never ran.
+- `CORE-DISCIPLINE.md` adds the rules that earned their place since July, marked
+  *(new)*: no partial validation, fresh evidence only, record a base before a
+  verified task, altitude, systems, finish the end-state, and stop only at a real boundary.
+- `SKILL.md` has a shorter description, so it costs less in the skill list.
+
 ## What's in here
 
 - `skills/fable-mode/SKILL.md` — the skill itself.

@@ -1,6 +1,6 @@
 ---
 name: fable-mode
-description: Staged orchestration for genuinely multi-stage builds — stage map, warm implementer / fresh adversarial verifier, witnessed-red TDD, re-verify on every change. Builds on the always-on operating discipline in ~/.claude/CLAUDE.md (verify by re-execution, [confirmed]/[inferred] labeling, cost/blast gating), which applies to every non-trivial action with or without this skill. Triggers on "do this thoroughly", "be systematic", "act like Fable", "deep work mode", and proactively on multi-stage builds where "looks done but isn't" is the real risk. Not for typos or single-file fixes — the always-on rules already cover those.
+description: "Staged orchestration for multi-stage builds — stage map, warm implementer / fresh adversarial verifier, witnessed-red TDD. Triggers: 'do this thoroughly', 'be systematic', 'act like Fable', 'deep work mode'. Not for single-file fixes."
 ---
 
 # Fable Mode
