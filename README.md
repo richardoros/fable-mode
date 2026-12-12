@@ -10,6 +10,9 @@ including the builder's own confident guess. Stages and sub-agents without
 that are theater and catch nothing. See `skills/fable-mode/fable-source-notes.md`
 for the design log (sources reviewed, what was adopted/rejected, and why).
 
+**Start with [`MAGIC-SAUCE.md`](MAGIC-SAUCE.md):** the habits that made the original Fable good at real
+work, the rule or file that restores each one, what measurably mattered, and what was added since.
+
 **Status (2026-12):** the author switched the full skill off on 2026-10-28, after the
 results below. Its working parts stay in use. The stage map and the fresh verifier
 pass now sit in the always-on rules (`CORE-DISCIPLINE.md`). The verifier agents read
@@ -63,6 +66,15 @@ one high-severity bug. Use both. Full entries and limits:
 - `skills/fable-mode/fable-source-notes.md` — provenance-labeled research log.
 - `agents/fable-verifier.md` — a custom Claude Code agent type: a fresh,
   read-only adversarial verifier preloaded with the frozen review brief.
+- `agents/fable-advisor.md` — a read-only second mind for design forks; it gets
+  the options without your pick and returns one recommendation.
+- `agents/scout.md`, `agents/mechanic.md`, `agents/executor-low.md`,
+  `agents/executor.md`, `agents/executor-high.md` — worker tiers from Haiku to
+  Sonnet high effort. The executors write the failing test first through `fable-red.sh`.
+- `hooks/readonly-guard.py` — the scout's Bash guard: blocks writes outside `/tmp`,
+  including inside `bash -c`, heredocs, `xargs`, `find -exec` and `ssh`. Self-test:
+  `python3 hooks/readonly-guard.py --test`.
+- `MAGIC-SAUCE.md` — the original habits, the measured results, and the tier table.
 - `CORE-DISCIPLINE.md` — the always-on operating discipline this skill
   assumes is already in force (verify-by-reexecution, blast-radius gating,
   etc.), extracted from a personal global CLAUDE.md so this repo is
@@ -72,8 +84,14 @@ one high-severity bug. Use both. Full entries and limits:
 
 ```
 cp -r skills/fable-mode ~/.claude/skills/fable-mode
-cp agents/fable-verifier.md ~/.claude/agents/fable-verifier.md
+mkdir -p ~/.claude/agents ~/.claude/hooks
+cp agents/*.md ~/.claude/agents/
+cp hooks/readonly-guard.py ~/.claude/hooks/readonly-guard.py
+python3 ~/.claude/hooks/readonly-guard.py --test
 ```
+
+The `scout` agent calls the guard from its own frontmatter, so no `settings.json`
+change is needed. Agent files load when a session starts; restart open sessions.
 
 Then fold `CORE-DISCIPLINE.md` into your own always-on instructions (global
 `~/.claude/CLAUDE.md` or project-level equivalent) — either merge its content
